@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: aanjutawan-tiket
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: "echo tidak ada build"
+    startCommand: node server.js
+    healthCheckPath: /api/cities

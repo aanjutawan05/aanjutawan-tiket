@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aanjutawan Tiket</title>
+<meta name="description" content="Aanjutawan Tiket: jadwal film CGV, sisa kursi, harga, dan pesan tiket diskon 30% kursi Regular via WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#160f2b; --bg2:#1f1540; --panel:#251a4d; --panel2:#2f2360; --line:#3d3078;
+  --text:#fff8ec; --muted:#b9b0d9; --accent:#ff4d6d; --accent2:#ffb627; --mint:#3ddc97; --sky:#6fd3ff;
+  --ok:#3ddc97; --warn:#ffb627; --bad:#ff4d6d; --ink:#1b1020; --radius:20px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{background:radial-gradient(1200px 600px at 80% -10%,#3b2a85 0,transparent 60%),radial-gradient(900px 500px at -10% 30%,#2a1660 0,transparent 60%),var(--bg)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,.brand,.big,.btn{font-family:"Baloo 2",Nunito,system-ui,sans-serif}
+header{position:sticky;top:0;z-index:20;background:rgba(22,15,43,.88);backdrop-filter:blur(10px);border-bottom:2px solid var(--line)}
+.bar{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{font-weight:800;font-size:22px;display:flex;gap:8px;align-items:center;line-height:1}
+.brand i{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-style:normal;font-size:19px;border:2.5px solid var(--ink);box-shadow:0 3px 0 var(--ink);animation:wob 3s ease-in-out infinite}
+.brand span b{color:var(--accent2)}
+@keyframes wob{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) scale(1.06)}}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{padding:7px 12px;border-radius:999px;color:var(--muted);font-weight:800;font-size:14px}
+nav a.on{background:var(--panel2);color:var(--text)}
+.sp{flex:1}
+select,input{background:var(--panel2);border:2px solid var(--line);color:var(--text);border-radius:12px;padding:8px 10px;font:inherit}
+input:focus,select:focus{outline:none;border-color:var(--accent2)}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 80px}
+h1{font-size:28px;margin:4px 0 12px;line-height:1.15} h2{font-size:21px;margin:24px 0 10px} h3{margin:0;font-size:18px;line-height:1.2}
+.muted{color:var(--muted)} .small{font-size:13px}
+
+/* ---------- hero 3D ---------- */
+.hero3d{position:relative;border-radius:28px;overflow:hidden;border:3px solid var(--ink);box-shadow:0 8px 0 var(--ink);background:linear-gradient(135deg,#ff7aa8 0%,#8f6bff 45%,#4ec3ff 100%);display:grid;grid-template-columns:1fr 1.15fr;min-height:340px;margin-bottom:22px}
+.hero3d .txt{padding:30px 28px;position:relative;z-index:2;align-self:center}
+.hero3d h1{font-size:40px;margin:0 0 8px;color:#fff;text-shadow:0 3px 0 var(--ink)}
+.hero3d p{margin:0 0 16px;font-weight:700;color:#fff;max-width:420px}
+.hero3d canvas{width:100%;height:100%;min-height:340px;display:block;cursor:pointer}
+.pill{display:inline-block;background:var(--accent2);color:var(--ink);font-weight:800;border:2.5px solid var(--ink);border-radius:999px;padding:3px 12px;font-size:13px;margin-bottom:10px;transform:rotate(-2deg)}
+@media(max-width:760px){.hero3d{grid-template-columns:1fr}.hero3d canvas{min-height:260px;height:260px}.hero3d h1{font-size:30px}.hero3d .txt{padding:22px 18px 0}}
+
+.btn{display:inline-flex;gap:6px;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;font-size:16px;padding:10px 16px;border-radius:14px;border:2.5px solid var(--ink);box-shadow:0 4px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn.y{background:var(--accent2);color:var(--ink)} .btn.g{background:#25d366;color:#08311a} .btn.w{background:#fff;color:var(--ink)}
+.btn[disabled]{opacity:.5;pointer-events:none}
+
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
+.chip{border:2px solid var(--line);background:var(--panel);padding:6px 13px;border-radius:999px;font-size:13px;font-weight:800;color:var(--muted)}
+.chip.on{background:var(--accent2);color:var(--ink);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:18px}
+.card{background:var(--panel);border:3px solid var(--ink);border-radius:var(--radius);overflow:hidden;box-shadow:0 5px 0 var(--ink);transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.card:hover{transform:translateY(-6px) rotate(-1.2deg)}
+.poster{aspect-ratio:2/3;width:100%;object-fit:cover;background:var(--panel2);display:block}
+.card .b{padding:10px 12px}
+.card .t{font-weight:800;font-size:14px;line-height:1.3}
+.badge{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:8px;background:var(--panel2);border:1.5px solid var(--line);color:var(--muted);margin:2px 4px 0 0}
+.badge.r{background:#173b2c;color:#8ff0bf;border-color:#2a6b4d}
+.badge.d{background:var(--accent2);color:var(--ink);border-color:var(--ink)}
+.hero{display:grid;grid-template-columns:180px 1fr;gap:20px;margin-bottom:10px}
+.hero img{width:180px;border-radius:16px;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink)}
+@media(max-width:640px){.hero{grid-template-columns:110px 1fr;gap:14px}.hero img{width:110px}h1{font-size:22px}}
+.dates{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:thin}
+.date{min-width:66px;text-align:center;border:2.5px solid var(--line);background:var(--panel);border-radius:16px;padding:6px 4px;font-weight:700}
+.date b{display:block;font-size:22px;font-family:"Baloo 2",Nunito,system-ui,sans-serif}
+.date.on{background:var(--accent);border-color:var(--ink);box-shadow:0 4px 0 var(--ink)}
+.cin{background:var(--panel);border:2.5px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:14px}
+.cin-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.type{border-top:2px dashed var(--line);margin-top:12px;padding-top:10px}
+.type-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.stud{font-weight:800;font-size:12px;padding:3px 9px;border-radius:8px;color:#fff;border:2px solid var(--ink)}
+.price{font-weight:800;text-align:right;line-height:1.2}
+.price s{color:var(--muted);font-weight:600;font-size:12px}
+.price .now{color:var(--accent2);font-size:17px;font-family:"Baloo 2",Nunito,system-ui,sans-serif}
+.shows{display:flex;flex-wrap:wrap;gap:8px}
+.show{background:var(--panel2);border:2.5px solid var(--line);border-radius:14px;padding:6px 10px;min-width:100px;text-align:left;transition:transform .15s cubic-bezier(.3,1.6,.5,1)}
+.show:hover{border-color:var(--accent2);transform:translateY(-3px) scale(1.03)}
+.show b{font-size:17px;font-family:"Baloo 2",Nunito,system-ui,sans-serif}
+.meter{height:6px;border-radius:9px;background:#1a1238;margin-top:5px;overflow:hidden}
+.meter span{display:block;height:100%}
+table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:var(--radius);overflow:hidden;border:2.5px solid var(--line)}
+th,td{padding:9px 12px;border-bottom:1.5px solid var(--line);text-align:left;font-size:14px}
+th{color:var(--muted);font-weight:800;background:var(--panel2)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:800}
+td.n.hot{color:var(--accent2)}
+.tw{overflow-x:auto}
+.prices{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.pcard{background:var(--panel);border:2.5px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.pcard img{width:100%;display:block;background:#fff}
+.pcard .b{padding:10px 12px}
+.list a.row{display:flex;gap:12px;align-items:center;background:var(--panel);border:2.5px solid var(--line);border-radius:16px;padding:10px;margin-bottom:10px}
+.list a.row:hover{border-color:var(--accent2)}
+.list img{width:96px;height:64px;flex-shrink:0;object-fit:cover;border-radius:10px;background:var(--panel2)}
+.empty{text-align:center;padding:40px;color:var(--muted);background:var(--panel);border-radius:var(--radius);border:2.5px dashed var(--line)}
+.load{padding:50px;text-align:center;color:var(--muted);font-weight:700}
+.load:before{content:"🍿";display:block;font-size:42px;animation:hop .7s ease-in-out infinite alternate}
+@keyframes hop{to{transform:translateY(-14px) rotate(10deg)}}
+.err{background:#4a1630;border:2px solid #8b2350;color:#ffd1e0;padding:14px;border-radius:14px}
+.syn{max-width:760px;color:#e6defa}
+
+/* ---------- modal + kalkulator ---------- */
+.modal{position:fixed;inset:0;background:rgba(10,5,25,.7);display:none;align-items:flex-start;justify-content:center;z-index:50;padding:16px;overflow-y:auto}
+.modal.on{display:flex}
+.box{background:var(--bg2);border:3px solid var(--ink);box-shadow:0 8px 0 var(--ink);border-radius:24px;max-width:500px;width:100%;padding:20px;position:relative;margin:auto 0;animation:pop .28s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.x{position:absolute;right:12px;top:8px;background:none;border:0;font-size:26px;color:var(--muted)}
+.big{font-size:38px;font-weight:800;line-height:1}
+.stats{display:flex;gap:22px;margin-top:14px;align-items:flex-end;flex-wrap:wrap}
+.seatviz{display:grid;grid-template-columns:repeat(25,1fr);gap:2px;margin:12px 0 4px}
+.seatviz span{aspect-ratio:1;border-radius:2px;background:var(--ok)}
+.seatviz span.t{background:#55497f}
+.field{display:block;margin-top:12px;font-weight:800;font-size:13px;color:var(--muted)}
+.field input,.field select{width:100%;margin-top:4px;color:var(--text)}
+.qty{display:flex;align-items:center;gap:10px;margin-top:4px}
+.qty button{width:40px;height:40px;border-radius:12px;border:2.5px solid var(--ink);background:var(--accent2);color:var(--ink);font-weight:800;font-size:20px;box-shadow:0 3px 0 var(--ink)}
+.qty b{font-size:26px;min-width:34px;text-align:center;font-family:"Baloo 2",Nunito,system-ui,sans-serif}
+.calc{background:var(--panel);border:2.5px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:14px}
+.calc .r{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.calc .r.disc{color:var(--mint)}
+.calc .tot{border-top:2px dashed var(--line);margin-top:6px;padding-top:8px;font-size:20px;font-weight:800;font-family:"Baloo 2",Nunito,system-ui,sans-serif}
+.calc .tot span:last-child{color:var(--accent2);font-size:26px}
+.seatchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+.calcpage{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.calcpage{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:2.5px solid var(--line);border-radius:var(--radius);padding:16px}
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);display:grid;place-items:center;animation:hop 1.2s ease-in-out infinite alternate}
+.wa-float svg{width:30px;height:30px}
+footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:12px}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a href="#/" class="brand"><i>🎟️</i><span>Aanjutawan <b>Tiket</b></span></a>
+    <nav>
+      <a href="#/" data-nav="movies">Film</a>
+      <a href="#/cinemas" data-nav="cinemas">Bioskop</a>
+      <a href="#/kalkulator" data-nav="kalkulator">Kalkulator</a>
+    </nav>
+    <span class="sp"></span>
+    <label class="small muted" style="font-weight:800">Kota
+      <select id="city"></select>
+    </label>
+  </div>
+</header>
+<main id="app"><div class="load">Memuat…</div></main>
+<footer>Aanjutawan Tiket · Jadwal, sisa kursi & harga normal dibaca langsung dari halaman publik cgv.id (di-cache beberapa menit). Tidak berafiliasi dengan CGV. Pemesanan & pembayaran dikonfirmasi oleh admin lewat WhatsApp.</footer>
+
+<a class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="Chat admin WhatsApp">
+  <svg viewBox="0 0 32 32" fill="#08311a"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg>
+</a>
+
+<div class="modal" id="modal"><div class="box" id="mbox"></div></div>
+
+<script>
+// ================== PENGATURAN TOKO ==================
+const ADMIN_WA = '6285159809665';          // 085159809665
+const DISKON = 0.30;                       // 30%
+const STUDIO_DISKON = ['REGULAR'];         // diskon hanya untuk kursi/studio Regular
+// =====================================================
+
+const $ = (s, el = document) => el.querySelector(s);
+const app = $('#app');
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rp = (n) => n == null || isNaN(n) ? '-' : 'Rp' + Math.round(n).toLocaleString('id-ID');
+const POSTER_FALLBACK = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><rect width="200" height="300" fill="#2f2360"/><text x="100" y="140" font-size="54" text-anchor="middle">🍿</text><text x="100" y="190" fill="#b9b0d9" font-family="sans-serif" font-size="16" text-anchor="middle">No poster</text></svg>');
+const img = (src, cls = 'poster', alt = '', style = '') => `<img class="${cls}" ${style ? `style="${style}"` : ''} loading="lazy" src="${esc(src || POSTER_FALLBACK)}" alt="${esc(alt)}" onerror="this.onerror=null;this.src='${POSTER_FALLBACK}'">`;
+const HARI = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+const HARI_P = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+const BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+const BULAN_P = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+const STUDIO_COLOR = { 'REGULAR': '#e63946', 'GOLD CLASS': '#c27a2c', 'VELVET': '#966b4b', 'SATIN': '#8b67c9', '4DX': '#b0243a', 'SCREENX': '#3a3f4b', 'STARIUM': '#8d8f10', 'SKY SCREEN': '#2f6db5', 'SPHEREX': '#1b8a8a', 'SWEETBOX': '#c2477e' };
+const durasi = (m) => m ? `${Math.floor(m / 60)}j ${m % 60}m` : '';
+const tglPanjang = (iso) => { if (!iso) return ''; const d = new Date(iso + 'T00:00:00'); return `${HARI_P[d.getDay()]}, ${d.getDate()} ${BULAN_P[d.getMonth()]} ${d.getFullYear()}`; };
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+
+// ---------- rumus harga ----------
+const dapatDiskon = (studio) => STUDIO_DISKON.includes(String(studio || '').toUpperCase());
+function hitung(hargaNormal, jumlah, studio) {
+  const subtotal = (hargaNormal || 0) * jumlah;
+  const potongan = dapatDiskon(studio) ? Math.round(subtotal * DISKON) : 0;
+  return { subtotal, potongan, total: subtotal - potongan, perTiket: (subtotal - potongan) / (jumlah || 1) };
+}
+const waLink = (text) => `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(text)}`;
+function pesanWA(o) {
+  const h = hitung(o.harga, o.jumlah, o.studio);
+  return [
+    'Halo Admin Aanjutawan Tiket, saya mau pesan tiket 🎬',
+    '',
+    `Nama film : ${o.film || '-'}`,
+    `Tgl nonton : ${o.tanggal || '-'}`,
+    `Jam tayang : ${o.jam || '-'}`,
+    `Kota : ${o.kota || '-'}`,
+    `Kursi : ${o.kursi || 'Pilihkan oleh admin'}`,
+    '',
+    o.bioskop ? `Bioskop : CGV ${o.bioskop}` : null,
+    o.studio ? `Studio : ${o.studio}${o.format ? ' ' + o.format : ''}` : null,
+    `Jumlah tiket : ${o.jumlah}`,
+    `Harga normal : ${rp(o.harga)}/tiket`,
+    h.potongan ? `Total : ${rp(h.total)} (${o.jumlah} x ${rp(o.harga)} - diskon ${DISKON * 100}%)` : `Total : ${rp(h.total)} (${o.jumlah} x ${rp(o.harga)})`,
+  ].filter((x) => x !== null).join('\n');
+}
+$('#waFloat').href = waLink('Halo Admin Aanjutawan Tiket, saya mau tanya soal tiket bioskop.');
+
+let state = { city: store.get('city') || '000', cities: [], movies: null, tab: 'playing', q: '' };
+let lastSchedule = null;
+const cityName = (id) => (state.cities.find((c) => c.id === id) || {}).name || '';
+
+async function api(path) {
+  const r = await fetch(path);
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || 'Gagal memuat data');
+  return j;
+}
+
+function seatColor(left, total) { const f = total ? left / total : 0; return f > .5 ? 'var(--ok)' : f > .2 ? 'var(--warn)' : 'var(--bad)'; }
+function seatLabel(left, total) { if (!left) return 'Habis'; const f = total ? left / total : 0; return f > .5 ? 'Banyak tersedia' : f > .2 ? 'Mulai ramai' : 'Hampir penuh'; }
+
+function dateStrip(dates, current, hrefFor) {
+  if (!dates.length) return '';
+  return `<div class="dates">${dates.map((d) => {
+    const dt = new Date(d + 'T00:00:00');
+    return `<a class="date ${d === current ? 'on' : ''}" href="${hrefFor(d)}"><span class="small">${HARI[dt.getDay()]}</span><b>${dt.getDate()}</b><span class="small">${BULAN[dt.getMonth()]}</span></a>`;
+  }).join('')}</div>`;
+}
+
+function priceTag(t) {
+  const from = t.priceIsFrom ? '<span class="muted small">mulai </span>' : '';
+  if (!dapatDiskon(t.audiType) || t.price == null) return `<div class="price">${from}${rp(t.price)}</div>`;
+  return `<div class="price"><s>${rp(t.price)}</s> <span class="badge d">-${DISKON * 100}%</span><br>${from}<span class="now">${rp(t.price * (1 - DISKON))}</span></div>`;
+}
+
+// Satu blok studio; data-show = "grup|tipe|jam"
+function typeBlock(t, gi, ti) {
+  return `
+    <div class="type">
+      <div class="type-h">
+        <span class="stud" style="background:${STUDIO_COLOR[t.audiType] || '#444'}">${esc(t.audiType)}</span>
+        <span class="badge">${esc(t.format)}</span>
+        <span class="muted small">${esc(t.auditorium)}</span>
+        <span class="sp"></span>
+        ${priceTag(t)}
+      </div>
+      <div class="shows">${t.shows.map((s, si) => `
+        <button class="show" data-show="${gi}|${ti}|${si}" ${!s.seatsLeft ? 'disabled style="opacity:.45"' : ''} title="Klik untuk pesan">
+          <b>${esc(s.start)}</b> <span class="muted small">– ${esc(s.end)}</span>
+          <div class="small" style="color:${seatColor(s.seatsLeft, s.seatsTotal)};font-weight:800">${s.seatsLeft} / ${s.seatsTotal} kursi</div>
+          <div class="meter"><span style="width:${s.seatsTotal ? (100 * (s.seatsTotal - s.seatsLeft) / s.seatsTotal) : 0}%;background:${seatColor(s.seatsLeft, s.seatsTotal)}"></span></div>
+        </button>`).join('')}
+      </div>
+    </div>`;
+}
+
+function priceSummary(groups, unit) {
+  const map = new Map();
+  for (const g of groups) for (const t of g.types) {
+    const k = t.audiType + '|' + t.format;
+    const e = map.get(k) || { studio: t.audiType, format: t.format, min: Infinity, max: 0, from: false, where: new Set() };
+    if (t.price != null) { e.min = Math.min(e.min, t.price); e.max = Math.max(e.max, t.price); }
+    e.from ||= t.priceIsFrom; e.where.add(g.label);
+    map.set(k, e);
+  }
+  const rows = [...map.values()].sort((a, b) => a.min - b.min);
+  if (!rows.length) return '';
+  const range = (a, b) => a === b ? rp(a) : rp(a) + ' – ' + rp(b);
+  return `<div class="tw"><table><thead><tr><th>Jenis studio / kursi</th><th>Format</th><th style="text-align:right">Harga normal / tiket</th><th style="text-align:right">Harga Aanjutawan</th><th>Ada di</th></tr></thead><tbody>
+    ${rows.map((r) => `<tr><td><span class="stud" style="background:${STUDIO_COLOR[r.studio] || '#444'}">${esc(r.studio)}</span></td><td>${esc(r.format)}</td>
+      <td class="n">${r.from ? '<span class="muted small">mulai </span>' : ''}${range(r.min, r.max)}</td>
+      <td class="n ${dapatDiskon(r.studio) ? 'hot' : ''}">${dapatDiskon(r.studio) ? range(r.min * (1 - DISKON), r.max * (1 - DISKON)) + ` <span class="badge d">-${DISKON * 100}%</span>` : '<span class="muted small">harga normal</span>'}</td>
+      <td class="small muted">${r.where.size} ${unit}</td></tr>`).join('')}
+  </tbody></table></div>`;
+}
+
+function priceBoards(audiTypes) {
+  const list = audiTypes.filter((a) => a.priceImage || a.description);
+  if (!list.length) return '';
+  return `<h2>Info jenis studio & papan harga resmi CGV</h2><div class="prices">${list.map((a) => `
+    <div class="pcard">${a.priceImage ? `<img loading="lazy" src="${esc(a.priceImage)}" alt="Papan harga ${esc(a.name)}" onerror="this.remove()">` : ''}
+      <div class="b"><span class="stud" style="background:${STUDIO_COLOR[a.name] || a.color || '#444'}">${esc(a.name)}</span> ${dapatDiskon(a.name) ? `<span class="badge d">Diskon ${DISKON * 100}% di Aanjutawan</span>` : ''}
+      <div class="small muted" style="margin-top:6px">${esc((a.description || '').slice(0, 220))}${(a.description || '').length > 220 ? '…' : ''}</div></div>
+    </div>`).join('')}</div>`;
+}
+
+// ---------- hero 3D ----------
+let sceneMounted = null;
+function heroHtml() {
+  return `<section class="hero3d">
+    <div class="txt">
+      <span class="pill">🔥 Diskon ${DISKON * 100}% kursi Regular</span>
+      <h1>Nonton CGV lebih hemat bareng Aanjutawan Tiket!</h1>
+      <p>Cek jadwal & sisa kursi langsung dari CGV, hitung harganya, lalu pesan lewat WhatsApp.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn y" href="#film">🎬 Lihat film</a>
+        <a class="btn w" href="#/kalkulator">🧮 Kalkulator tiket</a>
+      </div>
+    </div>
+    <canvas id="hero3d" aria-label="Animasi 3D maskot popcorn Aanjutawan Tiket"></canvas>
+  </section>`;
+}
+function mountHero() {
+  const c = $('#hero3d');
+  if (!c) return;
+  import('./scene3d.js').then((m) => m.mountScene(c)).catch(() => { c.style.display = 'none'; });
+}
+
+// ---------- views ----------
+async function viewMovies() {
+  if (!state.movies) {
+    app.innerHTML = heroHtml() + '<div class="load">Memuat daftar film dari CGV…</div>';
+    mountHero();
+    state.movies = await api('/api/movies');
+  }
+  const list = (state.tab === 'playing' ? state.movies.playing : state.movies.upcoming)
+    .filter((m) => !state.q || m.name.toLowerCase().includes(state.q.toLowerCase()));
+  const html = `
+    <div class="tabs" id="film">
+      <button class="chip ${state.tab === 'playing' ? 'on' : ''}" data-tab="playing">Sedang Tayang (${state.movies.playing.length})</button>
+      <button class="chip ${state.tab === 'upcoming' ? 'on' : ''}" data-tab="upcoming">Segera Tayang (${state.movies.upcoming.length})</button>
+      <span class="sp"></span>
+      <input id="q" placeholder="🔎 Cari film…" value="${esc(state.q)}">
+    </div>
+    <div id="grid">${list.length ? `<div class="grid">${list.map((m) => `
+      <a class="card" href="#/movie/${m.id}">
+        ${img(m.poster, 'poster', m.name)}
+        <div class="b"><div class="t">${esc(m.name)}</div>
+          <div><span class="badge r">${esc(m.rating)}</span><span class="badge">${esc(m.genre)}</span><span class="badge">${durasi(m.duration)}</span></div>
+          ${state.tab === 'upcoming' ? `<div class="small muted" style="margin-top:4px">Tayang ${esc(m.openingDate)}</div>` : ''}
+        </div>
+      </a>`).join('')}</div>` : '<div class="empty">Tidak ada film.</div>'}
+    <p class="small muted">Diperbarui ${new Date(state.movies.fetchedAt).toLocaleTimeString('id-ID')}</p></div>`;
+  if (!$('#hero3d')) { app.innerHTML = heroHtml() + '<div id="mv"></div>'; mountHero(); }
+  let mv = $('#mv');
+  if (!mv) { app.querySelector('.load')?.remove(); mv = document.createElement('div'); mv.id = 'mv'; app.appendChild(mv); }
+  mv.innerHTML = html;
+  mv.querySelectorAll('[data-tab]').forEach((b) => b.onclick = () => { state.tab = b.dataset.tab; viewMovies(); });
+  const q = $('#q');
+  q.oninput = () => { state.q = q.value; const pos = q.selectionStart; viewMovies().then(() => { const n = $('#q'); n.focus(); n.setSelectionRange(pos, pos); }); };
+}
+
+async function viewMovie(id, date) {
+  app.innerHTML = '<div class="load">Mengambil jadwal dari CGV…</div>';
+  const d = await api(`/api/movie/${id}?city=${state.city}${date ? '&date=' + date : ''}`);
+  if (!date && !d.cinemas.length && d.dates.length > 1) { location.replace(`#/movie/${id}/${d.dates[1]}`); return; }
+  const cur = date || d.dates[0];
+  const m = d.movie;
+  const studios = [...new Set(d.cinemas.flatMap((c) => c.types.map((t) => t.audiType)))];
+  const filt = state.studio && studios.includes(state.studio) ? state.studio : '';
+  lastSchedule = { date: cur, groups: d.cinemas.map((c) => ({ film: m.name, bioskop: c.name, kota: c.city || d.city, link: m.link, types: c.types })) };
+  app.innerHTML = `
+    <div class="hero">${img(m.poster, '', m.name)}
+      <div>
+        <h1>${esc(m.name)}</h1>
+        <div><span class="badge r">${esc(m.rating)}</span><span class="badge">${esc(m.genre)}</span><span class="badge">${durasi(m.duration)}</span>${m.language ? `<span class="badge">${esc(m.language)}</span>` : ''}${m.subtitle ? `<span class="badge">Sub: ${esc(m.subtitle)}</span>` : ''}</div>
+        <p class="syn small">${esc(m.synopsis)}</p>
+        ${m.trailer ? `<a class="btn w" style="font-size:14px;padding:6px 12px" href="${esc(m.trailer.replace('/embed/', '/watch?v='))}" target="_blank" rel="noopener">▶ Trailer</a>` : ''}
+      </div>
+    </div>
+    ${dateStrip(d.dates, cur, (x) => `#/movie/${id}/${x}`)}
+    ${d.cinemas.length ? `
+      <h2>💸 Harga tiket di ${esc(d.city)} · ${esc(tglPanjang(cur))}</h2>
+      ${priceSummary(d.cinemas.map((c) => ({ label: c.id, types: c.types })), 'bioskop')}
+      <h2>🎟️ Pilih jam tayang untuk pesan (${d.cinemas.length} bioskop)</h2>
+      <div class="tabs"><button class="chip ${!filt ? 'on' : ''}" data-st="">Semua studio</button>${studios.map((s) => `<button class="chip ${filt === s ? 'on' : ''}" data-st="${esc(s)}">${esc(s)}${dapatDiskon(s) ? ' -' + DISKON * 100 + '%' : ''}</button>`).join('')}</div>
+      ${d.cinemas.map((c, gi) => {
+        const blocks = c.types.map((t, ti) => (!filt || t.audiType === filt) ? typeBlock(t, gi, ti) : '').join('');
+        return blocks ? `<div class="cin"><div class="cin-h"><a href="#/cinema/${c.id}/${cur}"><h3>CGV ${esc(c.name)} ›</h3></a><span class="small muted">${esc(c.city)}</span></div>${blocks}</div>` : '';
+      }).join('')}
+      ${priceBoards(d.audiTypes)}
+    ` : `<div class="empty">Belum ada jadwal di ${esc(d.city)} untuk tanggal ini. Coba tanggal lain atau ganti kota di atas.</div>`}
+    <p class="small muted">Data ${new Date(d.fetchedAt).toLocaleTimeString('id-ID')} dari cgv.id</p>`;
+  app.querySelectorAll('[data-st]').forEach((b) => b.onclick = () => { state.studio = b.dataset.st; viewMovie(id, date); });
+}
+
+async function viewCinemas() {
+  app.innerHTML = '<div class="load">Memuat bioskop…</div>';
+  const list = await api('/api/cinemas?city=' + state.city);
+  app.innerHTML = `<h1>Bioskop CGV di ${esc(cityName(state.city))}</h1><div class="list">${list.map((c) => `
+    <a class="row" href="#/cinema/${c.id}">${img(c.image, '', c.name)}
+      <div><h3>${esc(c.name)}</h3><div class="small muted">${esc(c.address)}</div>
+      <div>${c.audiTypes.map((a) => `<span class="badge">${esc(a)}</span>`).join('')}</div></div></a>`).join('') || '<div class="empty">Tidak ada bioskop.</div>'}</div>`;
+}
+
+async function viewCinema(id, date) {
+  app.innerHTML = '<div class="load">Mengambil jadwal bioskop dari CGV…</div>';
+  const d = await api(`/api/cinema/${id}${date ? '?date=' + date : ''}`);
+  if (!date && !d.movies.length && d.dates.length > 1) { location.replace(`#/cinema/${id}/${d.dates[1]}`); return; }
+  const cur = date || d.dates[0];
+  const c = d.cinema;
+  lastSchedule = { date: cur, groups: d.movies.map((m) => ({ film: m.name, bioskop: c.name, kota: c.city, link: c.link, types: m.types })) };
+  app.innerHTML = `
+    <div class="hero">${img(c.image, '', c.name)}
+      <div><h1>CGV ${esc(c.name)}</h1>
+        <div class="small muted">${esc(c.address)}</div>
+        <div class="small" style="margin-top:6px">${c.openHour ? `🕘 ${esc(c.openHour)} &nbsp;` : ''}${c.priceFrom ? `💸 Tiket mulai <b>${rp(c.priceFrom)}</b>` : ''}</div>
+        ${c.parking ? `<div class="small muted">Parkir: ${esc(c.parking)}</div>` : ''}
+      </div>
+    </div>
+    ${dateStrip(d.dates, cur, (x) => `#/cinema/${id}/${x}`)}
+    ${d.movies.length ? `
+      <h2>💸 Harga tiket · ${esc(tglPanjang(cur))}</h2>
+      ${priceSummary(d.movies.map((m) => ({ label: m.id, types: m.types })), 'film')}
+      <h2>🎟️ Film & jam tayang (${d.movies.length}) · klik jam untuk pesan</h2>
+      ${d.movies.map((m, gi) => `<div class="cin">
+        <div style="display:flex;gap:12px">${img(m.poster, '', m.name, 'width:70px;border-radius:10px;align-self:flex-start;flex-shrink:0')}
+          <div style="flex:1"><a href="#/movie/${m.id}/${cur}"><h3>${esc(m.name)} ›</h3></a>
+          <div><span class="badge r">${esc(m.rating)}</span><span class="badge">${esc(m.genre)}</span><span class="badge">${durasi(m.duration)}</span></div></div></div>
+        ${m.types.map((t, ti) => typeBlock(t, gi, ti)).join('')}
+      </div>`).join('')}
+    ` : '<div class="empty">Belum ada jadwal untuk tanggal ini.</div>'}
+    ${priceBoards(d.audiTypes)}
+    <p class="small muted">Data ${new Date(d.fetchedAt).toLocaleTimeString('id-ID')} dari cgv.id</p>`;
+}
+
+// ---------- kalkulator berdiri sendiri ----------
+function viewKalkulator() {
+  const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+  app.innerHTML = `
+    <h1>🧮 Kalkulator Tiket Aanjutawan</h1>
+    <p class="muted" style="margin-top:-4px">Diskon ${DISKON * 100}% untuk kursi <b>Regular</b>. Studio lain memakai harga normal CGV.</p>
+    <div class="calcpage">
+      <div class="panel">
+        <label class="field">Jenis kursi / studio
+          <select id="kStudio">
+            <option value="REGULAR">REGULAR (diskon ${DISKON * 100}%)</option>
+            ${Object.keys(STUDIO_COLOR).filter((s) => !dapatDiskon(s)).map((s) => `<option>${s}</option>`).join('')}
+          </select></label>
+        <label class="field">Harga normal per tiket (Rp)
+          <input id="kHarga" type="number" inputmode="numeric" min="0" step="1000" value="41000"></label>
+        <label class="field">Jumlah tiket
+          <div class="qty"><button type="button" data-q="-1">−</button><b id="kQty">2</b><button type="button" data-q="1">+</button></div></label>
+        <div class="calc" id="kCalc"></div>
+        <p class="note">Contoh: Padang hari Senin Rp41.000/tiket × 2 = Rp82.000, dipotong 30% jadi <b>Rp57.400</b> untuk 2 tiket. Lihat harga normal terbaru di halaman film atau bioskop.</p>
+      </div>
+      <div class="panel">
+        <h3>📝 Data pesanan</h3>
+        <label class="field">Nama film <input id="kFilm" placeholder="mis. PULANG KAMPUNG"></label>
+        <label class="field">Tgl nonton <input id="kTgl" type="date" value="${today.toISOString().slice(0, 10)}"></label>
+        <label class="field">Jam tayang <input id="kJam" type="time" value="19:00"></label>
+        <label class="field">Kota <select id="kKota">${state.cities.map((c) => `<option ${c.id === state.city ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>
+        <label class="field">Kursi <input id="kKursi" placeholder="mis. F7, F8 atau 'tengah'"></label>
+        <a class="btn g" id="kWa" target="_blank" rel="noopener" style="margin-top:14px;width:100%">💬 Kirim pesanan ke WhatsApp</a>
+      </div>
+    </div>`;
+  let qty = 2;
+  const upd = () => {
+    const harga = Number($('#kHarga').value) || 0, studio = $('#kStudio').value;
+    $('#kQty').textContent = qty;
+    $('#kCalc').innerHTML = calcHtml(harga, qty, studio);
+    $('#kWa').href = waLink(pesanWA({ film: $('#kFilm').value.trim(), tanggal: tglPanjang($('#kTgl').value), jam: $('#kJam').value, kota: $('#kKota').value, kursi: $('#kKursi').value.trim(), studio, harga, jumlah: qty }));
+  };
+  app.querySelectorAll('[data-q]').forEach((b) => b.onclick = () => { qty = Math.max(1, Math.min(20, qty + Number(b.dataset.q))); upd(); });
+  app.querySelectorAll('input,select').forEach((el) => el.addEventListener('input', upd));
+  upd();
+}
+
+function calcHtml(harga, qty, studio) {
+  const h = hitung(harga, qty, studio);
+  return `
+    <div class="r"><span>Harga normal</span><span>${rp(harga)} × ${qty}</span></div>
+    <div class="r"><span>Subtotal</span><span>${rp(h.subtotal)}</span></div>
+    ${h.potongan ? `<div class="r disc"><span>Diskon ${DISKON * 100}% (Regular)</span><span>− ${rp(h.potongan)}</span></div>` : `<div class="r muted small"><span>Studio ${esc(studio)} tidak dapat diskon</span><span></span></div>`}
+    <div class="r tot"><span>Total ${qty} tiket</span><span>${rp(h.total)}</span></div>
+    ${h.potongan ? `<div class="r small muted"><span>Per tiket jadi</span><span>${rp(h.perTiket)}</span></div>` : ''}`;
+}
+
+// ---------- modal pemesanan (klik jam tayang) ----------
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-show]');
+  if (!b || !lastSchedule) return;
+  const [gi, ti, si] = b.dataset.show.split('|').map(Number);
+  const g = lastSchedule.groups[gi], t = g.types[ti], s = t.shows[si];
+  const taken = s.seatsTotal - s.seatsLeft;
+  const pct = s.seatsTotal ? Math.round(100 * taken / s.seatsTotal) : 0;
+  const cells = Array.from({ length: 100 }, (_, i) => `<span class="${i < pct ? 't' : ''}"></span>`).join('');
+  const maxQty = Math.max(1, Math.min(10, s.seatsLeft));
+  let qty = Math.min(2, maxQty);
+  const order = { film: g.film, tanggal: tglPanjang(lastSchedule.date), jam: `${s.start}`, kota: g.kota, bioskop: g.bioskop, studio: t.audiType, format: t.format, harga: t.price };
+  $('#mbox').innerHTML = `<button class="x" onclick="closeModal()" aria-label="Tutup">×</button>
+    <div class="small muted">CGV ${esc(g.bioskop)} · ${esc(g.kota)}</div>
+    <h3 style="font-size:22px;margin:2px 0 6px">${esc(g.film)}</h3>
+    <div><span class="stud" style="background:${STUDIO_COLOR[t.audiType] || '#444'}">${esc(t.audiType)}</span> <span class="badge">${esc(t.format)}</span> <span class="badge">${esc(t.auditorium)}</span> ${dapatDiskon(t.audiType) ? `<span class="badge d">Diskon ${DISKON * 100}%</span>` : ''}</div>
+    <div class="stats">
+      <div><div class="small muted">${esc(tglPanjang(lastSchedule.date))}</div><div class="big">${esc(s.start)}</div><div class="small muted">selesai ${esc(s.end)}</div></div>
+      <div><div class="small muted">Kursi kosong</div><div class="big" style="color:${seatColor(s.seatsLeft, s.seatsTotal)}">${s.seatsLeft}</div><div class="small muted">dari ${s.seatsTotal} · ${seatLabel(s.seatsLeft, s.seatsTotal)}</div></div>
+    </div>
+    <div class="seatviz" title="${pct}% terisi">${cells}</div>
+    <div class="small muted">▪ ungu = terisi (${pct}%) · ▪ hijau = kosong</div>
+
+    <label class="field">Jumlah tiket
+      <div class="qty"><button type="button" data-mq="-1">−</button><b id="mQty">${qty}</b><button type="button" data-mq="1">+</button><span class="small muted">maks ${maxQty}</span></div></label>
+    <label class="field">Kursi yang diinginkan
+      <input id="mKursi" placeholder="mis. F7, F8 · kosongkan jika dipilihkan admin"></label>
+    <div class="seatchips">${['Tengah', 'Belakang', 'Depan', 'Pinggir lorong', 'Bebas'].map((x) => `<button type="button" class="chip" data-seat="${x}">${x}</button>`).join('')}</div>
+    <div class="calc" id="mCalc"></div>
+    <a class="btn g" id="mWa" target="_blank" rel="noopener" style="width:100%;margin-top:14px">💬 Pesan via WhatsApp</a>
+    <div class="note">Harga normal ${t.priceIsFrom ? '(harga "mulai dari") ' : ''}diambil dari jadwal CGV untuk tanggal ini. Nomor kursi akan dicek & dikonfirmasi admin sebelum pembayaran.</div>`;
+  const upd = () => {
+    $('#mQty').textContent = qty;
+    $('#mCalc').innerHTML = calcHtml(t.price, qty, t.audiType);
+    $('#mWa').href = waLink(pesanWA({ ...order, jumlah: qty, kursi: $('#mKursi').value.trim() }));
+  };
+  $('#mbox').querySelectorAll('[data-mq]').forEach((x) => x.onclick = () => { qty = Math.max(1, Math.min(maxQty, qty + Number(x.dataset.mq))); upd(); });
+  $('#mbox').querySelectorAll('[data-seat]').forEach((x) => x.onclick = () => { $('#mKursi').value = x.dataset.seat === 'Bebas' ? '' : `${x.dataset.seat} (${qty} kursi berdampingan)`; upd(); });
+  $('#mKursi').oninput = upd;
+  upd();
+  $('#modal').classList.add('on');
+});
+function closeModal() { $('#modal').classList.remove('on'); }
+$('#modal').onclick = (e) => { if (e.target.id === 'modal') closeModal(); };
+document.addEventListener('keydown', (e) => e.key === 'Escape' && closeModal());
+
+// ---------- router ----------
+async function route() {
+  if (location.hash === '#film') { $('#film')?.scrollIntoView({ behavior: 'smooth' }); history.replaceState(null, '', '#/'); return; }
+  const parts = location.hash.replace(/^#\/?/, '').split('/');
+  const nav = parts[0].startsWith('cinema') ? 'cinemas' : parts[0] === 'kalkulator' ? 'kalkulator' : 'movies';
+  document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('on', a.dataset.nav === nav));
+  closeModal();
+  if (parts[0]) window.scrollTo(0, 0);
+  try {
+    if (parts[0] === 'movie') await viewMovie(parts[1], parts[2]);
+    else if (parts[0] === 'cinemas') await viewCinemas();
+    else if (parts[0] === 'cinema') await viewCinema(parts[1], parts[2]);
+    else if (parts[0] === 'kalkulator') viewKalkulator();
+    else await viewMovies();
+  } catch (e) {
+    app.innerHTML = `<div class="err">Gagal memuat data: ${esc(e.message)}. Coba muat ulang beberapa saat lagi.</div>`;
+  }
+}
+
+(async () => {
+  state.cities = await api('/api/cities');
+  const sel = $('#city');
+  sel.innerHTML = state.cities.map((c) => `<option value="${c.id}" ${c.id === state.city ? 'selected' : ''}>${esc(c.name)} (${c.cinema_count})</option>`).join('');
+  sel.onchange = () => { state.city = sel.value; store.set('city', sel.value); route(); };
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>

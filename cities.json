@@ -1,0 +1,172 @@
+[
+ {
+  "id": "000",
+  "name": "Jakarta",
+  "cinema_count": 12
+ },
+ {
+  "id": "007",
+  "name": "Balikpapan",
+  "cinema_count": 1
+ },
+ {
+  "id": "009",
+  "name": "Bandung",
+  "cinema_count": 6
+ },
+ {
+  "id": "011",
+  "name": "Batam",
+  "cinema_count": 2
+ },
+ {
+  "id": "013",
+  "name": "Bekasi",
+  "cinema_count": 3
+ },
+ {
+  "id": "059",
+  "name": "Blitar",
+  "cinema_count": 1
+ },
+ {
+  "id": "015",
+  "name": "Bogor",
+  "cinema_count": 1
+ },
+ {
+  "id": "101",
+  "name": "Cikarang",
+  "cinema_count": 1
+ },
+ {
+  "id": "017",
+  "name": "Cirebon",
+  "cinema_count": 2
+ },
+ {
+  "id": "019",
+  "name": "Depok",
+  "cinema_count": 2
+ },
+ {
+  "id": "102",
+  "name": "Gresik",
+  "cinema_count": 1
+ },
+ {
+  "id": "104",
+  "name": "Jember",
+  "cinema_count": 1
+ },
+ {
+  "id": "051",
+  "name": "Karawang",
+  "cinema_count": 3
+ },
+ {
+  "id": "021",
+  "name": "Kediri",
+  "cinema_count": 1
+ },
+ {
+  "id": "008",
+  "name": "Lampung",
+  "cinema_count": 2
+ },
+ {
+  "id": "022",
+  "name": "Madiun",
+  "cinema_count": 1
+ },
+ {
+  "id": "024",
+  "name": "Makassar",
+  "cinema_count": 1
+ },
+ {
+  "id": "025",
+  "name": "Malang",
+  "cinema_count": 1
+ },
+ {
+  "id": "027",
+  "name": "Mataram",
+  "cinema_count": 1
+ },
+ {
+  "id": "028",
+  "name": "Medan",
+  "cinema_count": 1
+ },
+ {
+  "id": "029",
+  "name": "Mojokerto",
+  "cinema_count": 1
+ },
+ {
+  "id": "030",
+  "name": "Padang",
+  "cinema_count": 1
+ },
+ {
+  "id": "032",
+  "name": "Palembang",
+  "cinema_count": 3
+ },
+ {
+  "id": "034",
+  "name": "Pekanbaru",
+  "cinema_count": 2
+ },
+ {
+  "id": "036",
+  "name": "Probolinggo",
+  "cinema_count": 1
+ },
+ {
+  "id": "103",
+  "name": "Purwakarta",
+  "cinema_count": 1
+ },
+ {
+  "id": "050",
+  "name": "Purwokerto",
+  "cinema_count": 1
+ },
+ {
+  "id": "037",
+  "name": "Samarinda",
+  "cinema_count": 1
+ },
+ {
+  "id": "039",
+  "name": "Serang",
+  "cinema_count": 1
+ },
+ {
+  "id": "042",
+  "name": "Solo",
+  "cinema_count": 1
+ },
+ {
+  "id": "041",
+  "name": "Surabaya",
+  "cinema_count": 3
+ },
+ {
+  "id": "998",
+  "name": "Tangerang",
+  "cinema_count": 7
+ },
+ {
+  "id": "048",
+  "name": "Tegal",
+  "cinema_count": 1
+ },
+ {
+  "id": "049",
+  "name": "Yogyakarta",
+  "cinema_count": 3
+ }
+]
